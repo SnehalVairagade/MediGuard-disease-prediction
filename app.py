@@ -1,18 +1,23 @@
 from __future__ import annotations
 
+import os
+import pickle
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from dotenv import load_dotenv
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
-import pickle
 
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_DIR = BASE_DIR / "models"
+load_dotenv(BASE_DIR / ".env")
+
+MODEL_DIR = Path(os.getenv("MODEL_DIR", BASE_DIR / "models"))
 
 app = Flask(__name__)
-app.secret_key = "change-this-secret-key"
+app.secret_key = os.getenv("SECRET_KEY", "change-this-in-env")
+app.config["DEBUG"] = os.getenv("FLASK_DEBUG", "0") == "1"
 
 
 @dataclass(frozen=True)
@@ -104,6 +109,9 @@ MODELS: dict[str, ModelSpec] = {
 @lru_cache(maxsize=16)
 def load_model_pickle(name: str):
     path = MODEL_DIR / name
+    if not path.exists():
+        raise FileNotFoundError(f"Model file not found: {path}")
+
     with open(path, "rb") as f:
         try:
             return pickle.load(f)
@@ -177,4 +185,4 @@ def not_found(_):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=app.config["DEBUG"])
