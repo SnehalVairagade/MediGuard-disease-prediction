@@ -1,0 +1,21 @@
+Note: this project was built on python 3.10.0
+
+project set-up instructions:
+->open terminal
+use command  ---->    python -m venv .venv
+activate the environment ----> .venv\Scripts\activate
+upgrade pip ----> python -m pip install --upgrade pip
+install requirements ----> pip install -r requirements.txt
+to run the project ----> python app.py
+open the URL 
+
+
+
+to run the project:
+activate the environment ----> .venv\Scripts\activate
+to run the project ----> python app.py
+open the URL 
+
+to close the project : use crtl+c in terminal
+and use command ----> deactivate 
+to close the environment
