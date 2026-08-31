@@ -1,14 +1,14 @@
 # MediGuard AI — Multi-Disease Health Prediction Web App
 
 ## One-Line Summary
-A full-stack Flask web application that lets users run three pre-trained scikit-learn models (Liver, Kidney, Diabetes) through a clean modal-based UI, with optional Gemini AI–generated health guidance (possible causes, precautions, when to seek help) on the result page.
+A full-stack Flask web application that lets users run three pre-trained scikit-learn models (Liver, Kidney, Diabetes) through a clean modal-based UI to get instant health-related predictions.
 
 ---
 
 ## 1. Project Overview
 - **Name:** MediGuard AI
 - **Type:** End-to-end ML deployment project (ML + Backend + Frontend)
-- **Goal:** Give users a single dashboard where they can pick a disease model, enter clinical/lab-style inputs in a popup form, and instantly get a prediction plus an AI-generated explanation.
+- **Goal:** Give users a single dashboard where they can pick a disease model, enter clinical/lab-style inputs in a popup form, and instantly get a prediction.
 - **Domain:** Healthcare / Clinical Decision Support (educational, non-diagnostic)
 - **Mode of use:** Local Flask dev server (`python app.py`) and production-ready via Gunicorn
 
@@ -26,9 +26,6 @@ A full-stack Flask web application that lets users run three pre-trained scikit-
 - **pandas 2.2.3** — data wrangling (in notebooks)
 - **sciPy 1.15.3** — scientific computing
 - **joblib 1.5.1** — model serialization (`.pkl` files)
-
-### AI / LLM Integration
-- **google-genai (Gemini AI)** — generates human-readable health analysis (possible reasons, precautions, when to seek help, summary)
 
 ### UI / Frontend Libraries (CDN)
 - **Bootstrap 5.3.3** — layout, modals, responsive grid
@@ -78,7 +75,7 @@ disease-prediction/
     ├── index.html          # Dashboard
     ├── services.html       # Disease selection + 3 modal forms
     ├── form.html           # Generic form (driven by ModelSpec)
-    └── result.html         # Prediction + Gemini AI analysis
+    └── result.html         # Prediction result page
 ```
 
 ### Data-Driven Model Configuration
@@ -117,25 +114,18 @@ This means **adding a fourth disease model requires only adding one entry to the
 - **Mobile nav toggle** in `app.js` (hamburger menu opens/closes the nav links).
 - **Result page** with:
   - Color-coded alert (success / danger) based on prediction
-  - Gemini AI section with **Possible Reason, Precautions, When To Seek Medical Help, and Summary** cards
   - Clear medical disclaimer banner
 - **Accessibility-friendly**: semantic labels, `aria-label` on toggle and close buttons, `required` validation on every input.
 
-## 6. AI Integration (Gemini)
-- The result page conditionally renders an `ai_info` block when Gemini-generated content is available.
-- Output is structured into four sections (possible reason, precautions, when-to-seek-help, summary) and rendered into the four UI cards.
-- A medical disclaimer is shown alongside the AI analysis to make it clear the output is educational, not a diagnosis.
-
-## 7. Engineering Highlights (for resume bullets)
+## 6. Engineering Highlights (for resume bullets)
 - Designed a **data-driven model registry** using Python `@dataclass` so that adding a new disease model requires zero route/form code changes — only a new `ModelSpec` entry.
 - Implemented an **LRU-cached model loader** with pickle-version fallbacks (`encoding="latin1"`) to keep cold-start fast and resilient to older model files.
 - Built a **modular Flask backend** with environment-based config (`python-dotenv`), flash-based validation, and custom 404 handling.
 - Trained and serialized **three scikit-learn classification models** (Liver, Kidney, Diabetes) on publicly available medical datasets, keeping the training notebooks in the repo for full reproducibility.
-- Integrated **Google's Gemini AI** to transform raw predictions into structured, user-friendly health guidance (causes, precautions, red-flag symptoms, summary) while clearly surfacing a medical disclaimer.
 - Built a **responsive, modal-based UI** with Bootstrap 5, a custom glassmorphism theme, mobile-friendly navigation, and accessible form validation.
 - Wrote **production-ready packaging** with `gunicorn`, pinned dependencies in `requirements.txt`, and a clean `.gitignore` covering venvs, caches, and secrets.
 
-## 8. How to Run Locally
+## 7. How to Run Locally
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows
@@ -149,12 +139,11 @@ For production:
 gunicorn app:app
 ```
 
-## 9. What I Personally Built
+## 8. What I Personally Built
 - **Backend:** Flask app, model specs, prediction pipeline, caching, env config, error handling — all in `app.py`.
 - **Frontend:** All four Jinja2 templates, the custom CSS theme, the mobile nav JS.
 - **ML:** Trained all three models in the included notebooks and serialized them as `.pkl` files.
-- **AI Layer:** Wired Gemini to enrich the result page with structured health analysis.
 - **Repo Hygiene:** Pinned `requirements.txt`, `.env`-based secrets, clean `.gitignore`, runbook in `instructions.txt`.
 
-## 10. Key Skills Demonstrated
-Python • Flask • scikit-learn • NumPy • pandas • Data Preprocessing • Feature Engineering • Model Serialization (Pickle/Joblib) • HTML5 • CSS3 • JavaScript • Bootstrap 5 • Responsive Web Design • Jinja2 Templating • REST-style Form Handling • Google Gemini API • Environment-based Configuration • Caching (LRU) • Error Handling • Production Deployment (Gunicorn) • Jupyter Notebooks
+## 9. Key Skills Demonstrated
+Python • Flask • scikit-learn • NumPy • pandas • Data Preprocessing • Feature Engineering • Model Serialization (Pickle/Joblib) • HTML5 • CSS3 • JavaScript • Bootstrap 5 • Responsive Web Design • Jinja2 Templating • REST-style Form Handling • Environment-based Configuration • Caching (LRU) • Error Handling • Production Deployment (Gunicorn) • Jupyter Notebooks
